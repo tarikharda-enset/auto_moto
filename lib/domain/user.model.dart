@@ -2,13 +2,18 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 class AuthUser {
-  String? email;
-  String? accessToken;
-  List<String>? roles;
-  bool? isAuthenticated = false;
-  AuthUser({this.email, this.accessToken, this.roles, this.isAuthenticated});
+  final String? email;
+  final String? accessToken;
+  final List<String>? roles;
+  final bool isAuthenticated;
+
+  const AuthUser({
+    this.email,
+    this.accessToken,
+    this.roles,
+    this.isAuthenticated = false,
+  });
 
   AuthUser copyWith({
     String? email,
@@ -35,17 +40,12 @@ class AuthUser {
 
   factory AuthUser.fromMap(Map<String, dynamic> map) {
     return AuthUser(
-      email: map['email'] != null ? map['email'] as String : null,
-      accessToken:
-          map['accessToken'] != null ? map['accessToken'] as String : null,
-      roles:
-          map['roles'] != null
-              ? List<String>.from((map['roles'] as List<String>))
-              : null,
-      isAuthenticated:
-          map['isAuthenticated'] != null
-              ? map['isAuthenticated'] as bool
-              : null,
+      email: map['email'] as String?,
+      accessToken: map['accessToken'] as String?,
+      roles: map['roles'] != null
+          ? List<String>.from(map['roles'] as List)
+          : null,
+      isAuthenticated: map['isAuthenticated'] as bool? ?? false,
     );
   }
 

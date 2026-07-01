@@ -1,22 +1,22 @@
-// ignore_for_file: public_member_api_docs, sort_constructors_first
 import 'dart:convert';
 
 class Voiture {
-  int? id;
-  String? type;
-  String? marque;
-  String? modele;
-  int? annee;
-  String? motorisation;
-  String? transmission;
-  String? rouesMotrices;
-  int? puissanceCh;
-  String? couleur;
-  int? portes;
-  int? places;
-  int? prixEur;
-  String? photo;
-  Voiture({
+  final int? id;
+  final String? type;
+  final String? marque;
+  final String? modele;
+  final int? annee;
+  final String? motorisation;
+  final String? transmission;
+  final String? rouesMotrices;
+  final int? puissanceCh;
+  final String? couleur;
+  final int? portes;
+  final int? places;
+  final int? prixEur;
+  final String? photo;
+
+  const Voiture({
     this.id,
     this.type,
     this.marque,
@@ -76,36 +76,32 @@ class Voiture {
       'annee': annee,
       'motorisation': motorisation,
       'transmission': transmission,
-      'rouesMotrices': rouesMotrices,
-      'puissanceCh': puissanceCh,
+      'roues_motrices': rouesMotrices,
+      'puissance_ch': puissanceCh,
       'couleur': couleur,
       'portes': portes,
       'places': places,
-      'prixEur': prixEur,
+      'prix_eur': prixEur,
       'photo': photo,
     };
   }
 
   factory Voiture.fromMap(Map<String, dynamic> map) {
     return Voiture(
-      id: map['id'] != null ? map['id'] as int : null,
-      type: map['type'] != null ? map['type'] as String : null,
-      marque: map['marque'] != null ? map['marque'] as String : null,
-      modele: map['modele'] != null ? map['modele'] as String : null,
-      annee: map['annee'] != null ? map['annee'] as int : null,
-      motorisation:
-          map['motorisation'] != null ? map['motorisation'] as String : null,
-      transmission:
-          map['transmission'] != null ? map['transmission'] as String : null,
-      rouesMotrices:
-          map['rouesMotrices'] != null ? map['rouesMotrices'] as String : null,
-      puissanceCh:
-          map['puissanceCh'] != null ? map['puissanceCh'] as int : null,
-      couleur: map['couleur'] != null ? map['couleur'] as String : null,
-      portes: map['portes'] != null ? map['portes'] as int : null,
-      places: map['places'] != null ? map['places'] as int : null,
-      prixEur: map['prixEur'] != null ? map['prixEur'] as int : null,
-      photo: map['photo'] != null ? map['photo'] as String : null,
+      id: map['id'] as int?,
+      type: map['type'] as String?,
+      marque: map['marque'] as String?,
+      modele: map['modele'] as String?,
+      annee: map['annee'] as int?,
+      motorisation: map['motorisation'] as String?,
+      transmission: map['transmission'] as String?,
+      rouesMotrices: map['roues_motrices'] as String?,
+      puissanceCh: map['puissance_ch'] as int?,
+      couleur: map['couleur'] as String?,
+      portes: map['portes'] as int?,
+      places: map['places'] as int?,
+      prixEur: map['prix_eur'] as int?,
+      photo: map['photo'] as String?,
     );
   }
 
