@@ -1,5 +1,4 @@
 import 'package:auto_moto/ui/pages/home.page.dart';
-import 'package:auto_moto/ui/widgets/login.widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:get_storage/get_storage.dart';
@@ -29,7 +28,7 @@ class MyApp extends StatelessWidget {
         ),
       ),
 
-      home: HomePage(),
+      home: const HomePage(),
     );
   }
 }

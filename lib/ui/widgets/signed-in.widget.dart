@@ -12,28 +12,28 @@ class SignedInWidget extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final index = ref.watch(navigationNotifierProvider);
     final authProvider = ref.watch(authNotifierProvider);
+
     return Scaffold(
       appBar: AppBar(
-        title: Text("Private Space"),
+        title: const Text('Private Space'),
         actions: [
           Text(
-            "${authProvider.value?.email}",
-            style: TextStyle(color: Theme.of(context).indicatorColor),
+            authProvider.value?.email ?? '',
+            style: const TextStyle(color: Colors.white),
           ),
           IconButton(
             onPressed: () {
               ref.read(authNotifierProvider.notifier).logout();
             },
-            icon: Icon(Icons.logout),
+            icon: const Icon(Icons.logout),
           ),
         ],
       ),
-      body:
-          [
-            const VehiculesWidget(),
-            const GalleryWidget(),
-            const AccountWidget(),
-          ][index as int],
+      body: switch (index) {
+        0 => const VehiculesWidget(),
+        1 => const GalleryWidget(),
+        _ => const AccountWidget(),
+      },
       bottomNavigationBar: NavigationBar(
         selectedIndex: index,
         indicatorColor: Colors.amberAccent,
@@ -44,17 +44,17 @@ class SignedInWidget extends ConsumerWidget {
           NavigationDestination(
             selectedIcon: Icon(Icons.home),
             icon: Icon(Icons.home_outlined),
-            label: "Home",
+            label: 'Home',
           ),
           NavigationDestination(
             selectedIcon: Icon(Icons.browse_gallery),
             icon: Icon(Icons.browse_gallery_outlined),
-            label: "Gallery",
+            label: 'Gallery',
           ),
           NavigationDestination(
             selectedIcon: Icon(Icons.person),
             icon: Icon(Icons.person_outline),
-            label: "Settings",
+            label: 'Settings',
           ),
         ],
       ),
