@@ -1,4 +1,5 @@
 import 'package:auto_moto/application/providers/providers.dart';
+import 'package:auto_moto/ui/widgets/vehicle_card.widget.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 
@@ -7,47 +8,32 @@ class VehiculesWidget extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final voitures = ref.watch(vehiculesProvider);
-    return voitures.when(
-      data:
-          (data) => ListView.separated(
-            itemBuilder:
-                (context, index) => ListTile(
-                  title: Card.outlined(
-                    color: Colors.white,
-                    child: IntrinsicHeight(
-                      child: Padding(
-                        padding: const EdgeInsets.all(8.0),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Image.asset("${data[index].photo}"),
-                            Divider(),
-                            Card.outlined(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceAround,
-                                  children: [
-                                    Text("${data[index].marque}"),
-                                    Text("${data[index].couleur}"),
-                                    Text("${data[index].modele}"),
-                                  ],
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-            separatorBuilder: (context, index) => Divider(),
-            itemCount: voitures.value?.length as int,
+    final voitures = ref.watch(filteredVehiculesProvider);
+
+    return Column(
+      children: [
+        Padding(
+          padding: const EdgeInsets.all(12.0),
+          child: TextField(
+            decoration: const InputDecoration(
+              hintText: 'Search by marque, modele, type...',
+              prefixIcon: Icon(Icons.search),
+              border: OutlineInputBorder(),
+            ),
+            onChanged: (value) =>
+                ref.read(searchQueryProvider.notifier).state = value,
           ),
-      error: (error, stackTrace) => Center(child: Text(error.toString())),
-      loading: () => CircularProgressIndicator(),
+        ),
+        Expanded(
+          child: voitures.isEmpty
+              ? const Center(child: Text('No vehicles found'))
+              : ListView.builder(
+                  itemCount: voitures.length,
+                  itemBuilder: (context, index) =>
+                      VehicleCardWithFavorite(voiture: voitures[index]),
+                ),
+        ),
+      ],
     );
   }
 }
